@@ -112,31 +112,32 @@ T = {
  ),
  "pt": dict(
   html_lang="pt-BR", locale="pt_BR",
-  title="Kingdom Kids · Séries bíblicas para imprimir e livros de colorir para crianças de 4 a 12 anos",
-  desc="Seus filhos estão em casa? Discipule enquanto eles brincam. Séries bíblicas prontas para imprimir para crianças de 4 a 12 anos: O Pai Nosso, O Verdadeiro Natal e Família, Presente de Deus.",
-  nav=("Séries", "Livros de colorir", "Como funciona", "Quem somos"),
-  h1="Discipule enquanto eles <em>brincam</em>",
-  lead="Seus filhos estão em casa nas férias? Séries bíblicas prontas para imprimir, para crianças de 4 a 12 anos: histórias, atividades, desenhos para colorir e devocionais em família.",
-  cta=("Ver as séries", "Livros de colorir"),
-  chips=("🏠 Em casa, nas férias", "⛪ Ministério infantil", "👨‍👩‍👧 Devocional em família", "🖨️ PDF para imprimir"),
+  title="Kingdom Kids · Livros de colorir bíblicos e séries bíblicas para crianças de 4 a 12 anos",
+  desc="Livros de colorir bíblicos para as famílias e séries bíblicas completas para o ministério infantil, para crianças de 4 a 12 anos. O Pai Nosso, Família, Presente de Deus e O Verdadeiro Natal. PDF para imprimir.",
+  nav=("Para famílias", "Para o ministério", "Como funciona", "Quem somos"),
+  h1="A Bíblia de um jeito que as crianças <em>amam</em>",
+  lead="Livros de colorir para as famílias e séries bíblicas completas para o ministério infantil. Para crianças de 4 a 12 anos, em PDF para imprimir.",
+  cta=("Para famílias", "Para o ministério"),
+  cta_href=("#familias", "#ministerio"),
+  chips=("👨‍👩‍👧 Em família", "⛪ Ministério infantil", "✏️ Livros de colorir", "🖨️ PDF para imprimir"),
   hero_alt="Uma família lendo a Bíblia e cantando junta na sala",
-  les_h="Séries bíblicas para imprimir",
-  les_sub="Cada série vem em um PDF: guia para quem ministra, atividades para 3 faixas etárias (4–6, 7–9, 10–12), desenhos para colorir e devocionais em família.",
+  fam_h="Para famílias",
+  fam_sub="Livros bíblicos de colorir: em cada lição, um versículo, uma ideia simples, um desenho para colorir e atividades com espaço para a criança escrever a sua oração. PDF em A4 para imprimir em casa.",
+  fam=[
+   ("book-pt.jpg", "O Pai Nosso", "Livro de colorir · 10 lições · 4 a 12 anos", "Uma frase da oração que Jesus ensinou em cada lição, para colorir, completar e orar.", [("Em breve", None, "")]),
+   ("family-pt.jpg", "Família, Presente de Deus", "Livro de colorir · 6 lições · 4 a 12 anos", "Da primeira família, no Éden, à grande família de Deus em Jesus.", [("Em breve", None, "")]),
+  ],
+  les_h="Para o ministério infantil",
+  les_sub="Séries completas para quem ministra: guia da ministração, atividades para 3 faixas etárias (4–6, 7–9, 10–12), desenhos para colorir e devocionais para as famílias levarem para casa.",
   series=[
    ("lords-prayer-pt.jpg", "O Pai Nosso", "10 lições · 4 a 12 anos", "Ensine as crianças a orar como Jesus ensinou, uma frase da oração de cada vez.", [("Em breve", None, "")]),
    ("family-pt.jpg", "Família, Presente de Deus", "6 lições · 4 a 12 anos", "Da primeira família, no Éden, à grande família de Deus em Jesus.", [("Em breve", None, "")]),
    ("christmas-pt.jpg", "O Verdadeiro Natal", "5 lições · 4 a 12 anos", "A estrela, a manjedoura, o presente, o anjo e a festa: cada símbolo do Natal aponta para Jesus.", [("Em breve", None, "")]),
   ],
   shop=None,
-  books_h="Livros de colorir",
-  books_sub="Impressos e enviados pela Amazon.",
-  books=[
-   ("book-pt.jpg", "O Pai Nosso", "Livro de colorir · português", "Em breve", None),
-   ("book-en.jpg", "The Lord's Prayer", "Edição em inglês (Amazon EUA)", "Ver na Amazon", "book_en"),
-   ("book-es.jpg", "El Padre Nuestro", "Edição em espanhol (Amazon EUA)", "Ver na Amazon", "book_es"),
-  ],
+  books=None,
   how_h="Como funciona",
-  steps=[("Escolha", "Escolha a série que combina com o momento da sua família ou do seu ministério."), ("Baixe", "O PDF chega logo depois da compra. Sem frete, sem espera."), ("Imprima e use", "Imprima as páginas que precisar e use em casa ou na igreja.")],
+  steps=[("Escolha", "Um livro de colorir para usar em casa ou uma série completa para o ministério."), ("Baixe", "O PDF chega logo depois da compra. Sem frete, sem espera."), ("Imprima e use", "Imprima as páginas que precisar e use em casa ou na igreja.")],
   about_h="Quem somos",
   about="A Kingdom Kids é feita por Feijão e Suzana Costa, pastores do ministério infantil em São Paulo. Cada série nasce do ministério real com crianças, ilustrada com uma turma diversa de personagens em que as crianças se reconhecem.",
   about_alt="Crianças de mãos dadas numa roda de oração",
@@ -148,18 +149,45 @@ T = {
 def page(l):
     t = T[l]; e = html.escape
     langs = "".join(f'<a href="../{k}/" data-l="{k}" hreflang="{k}"{" aria-current=true" if k == l else ""}>{k.upper()}</a>' for k in ("pt", "en", "es"))
+    def render_cards(items):
+      out = []
+      for img, name, meta, desc, bts in items:
+        b = "".join(btn(lbl, LINKS.get(key) if key else None, cls) for lbl, key, cls in bts)
+        out.append(f'''<article class="card"><div class="img"><img src="../img/{img}" alt="{e(name)}" loading="lazy" /></div>
+<div class="body"><h3>{e(name)}</h3><div class="meta">{e(meta)}</div><p>{e(desc)}</p><div class="btns">{b}</div></div></article>''')
+      return "".join(out)
     cards = []
     for img, name, meta, desc, bts in t["series"]:
         b = "".join(btn(lbl, LINKS.get(key) if key else None, cls) for lbl, key, cls in bts)
         cards.append(f'''<article class="card"><div class="img"><img src="../img/{img}" alt="{e(name)}" loading="lazy" /></div>
 <div class="body"><h3>{e(name)}</h3><div class="meta">{e(meta)}</div><p>{e(desc)}</p><div class="btns">{b}</div></div></article>''')
     books = []
-    for img, name, desc, lbl, key in t["books"]:
+    for img, name, desc, lbl, key in (t["books"] or []):
         books.append(f'''<div class="book"><img src="../img/{img}" alt="{e(name)}" loading="lazy" /><h3>{e(name)}</h3><p>{e(desc)}</p>{btn(lbl, LINKS.get(key) if key else None, "y")}</div>''')
     steps = "".join(f'<div class="step"><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a, b in t["steps"])
     shop = f'<p style="text-align:center;margin:28px 0 0">{btn(t["shop"], LINKS["shop"], "w")}</p>' if t["shop"] else ""
     chips = "".join(f'<span class="chip">{e(c)}</span>' for c in t["chips"])
     n = t["nav"]
+    ch = t.get("cta_href", ("#lessons", "#books"))
+    fam = ""
+    if t.get("fam"):
+        fam = f'''<section class="block" id="familias"><div class="wrap">
+  <h2>{e(t["fam_h"])}</h2>
+  <p class="sub">{e(t["fam_sub"])}</p>
+  <div class="grid two">{render_cards(t["fam"])}</div>
+</div></section>
+'''
+    books_sec = ""
+    if t["books"]:
+        books_sec = f'''<section class="block alt" id="books"><div class="wrap">
+  <h2>{e(t["books_h"])}</h2>
+  <p class="sub">{e(t["books_sub"])}</p>
+  <div class="books">{"".join(books)}</div>
+</div></section>
+'''
+    les_id = "ministerio" if t.get("fam") else "lessons"
+    les_cls = "block alt" if t.get("fam") else "block"
+    nav_ids = ("#familias", "#ministerio") if t.get("fam") else ("#lessons", "#books")
     return f'''<!DOCTYPE html>
 <html lang="{t["html_lang"]}">
 <head>
@@ -186,7 +214,7 @@ def page(l):
 <body>
 <header class="nav"><div class="wrap">
   <a class="brand" href="./"><img src="../img/logo.jpg" alt="" width="42" height="42" /><span>Kingdom Kids</span></a>
-  <nav class="links"><a href="#lessons">{e(n[0])}</a><a href="#books">{e(n[1])}</a><a href="#how">{e(n[2])}</a><a href="#about">{e(n[3])}</a></nav>
+  <nav class="links"><a href="{nav_ids[0]}">{e(n[0])}</a><a href="{nav_ids[1]}">{e(n[1])}</a><a href="#how">{e(n[2])}</a><a href="#about">{e(n[3])}</a></nav>
   <div class="langs" aria-label="Language">{langs}</div>
 </div></header>
 
@@ -194,25 +222,20 @@ def page(l):
   <div>
     <h1 class="display">{t["h1"]}</h1>
     <p class="lead">{e(t["lead"])}</p>
-    <div class="btns"><a class="btn y" href="#lessons">{e(t["cta"][0])}</a><a class="btn w" href="#books">{e(t["cta"][1])}</a></div>
+    <div class="btns"><a class="btn y" href="{ch[0]}">{e(t["cta"][0])}</a><a class="btn w" href="{ch[1]}">{e(t["cta"][1])}</a></div>
     <div class="chips">{chips}</div>
   </div>
   <div class="pic"><img src="../img/hero.jpg" alt="{e(t["hero_alt"])}" width="1400" height="788" /></div>
 </div></section>
 
-<section class="block" id="lessons"><div class="wrap">
+{fam}<section class="{les_cls}" id="{les_id}"><div class="wrap">
   <h2>{e(t["les_h"])}</h2>
   <p class="sub">{e(t["les_sub"])}</p>
   <div class="grid">{"".join(cards)}</div>
   {shop}
 </div></section>
 
-<section class="block alt" id="books"><div class="wrap">
-  <h2>{e(t["books_h"])}</h2>
-  <p class="sub">{e(t["books_sub"])}</p>
-  <div class="books">{"".join(books)}</div>
-</div></section>
-
+{books_sec}
 <section class="block" id="how"><div class="wrap">
   <h2>{e(t["how_h"])}</h2>
   <div class="steps" style="margin-top:20px">{steps}</div>
