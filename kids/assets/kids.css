@@ -98,3 +98,60 @@ footer .btn{padding:9px 16px;font-size:15px}
 .chooser img.logo{width:120px;height:120px;border-radius:50%;border:4px solid var(--ink);box-shadow:0 5px 0 var(--ink);margin:0 auto 14px;background:#F5C242}
 .chooser h1{font-size:46px;margin:0 0 8px;color:var(--yel);-webkit-text-stroke:2.5px var(--ink);paint-order:stroke fill;text-shadow:0 4px 0 var(--ink)}
 .chooser .btns{flex-direction:column;max-width:320px;margin:24px auto 0}
+.grid.two{grid-template-columns:repeat(2,1fr);max-width:760px}
+@media (max-width:620px){.grid.two{grid-template-columns:1fr}}
+.card .img img[src*="/book-"]{object-fit:contain;padding:12px}
+section[id]{scroll-margin-top:70px}
+
+/* páginas de vendas */
+.sales .nav .navbuy{margin-left:auto;padding:8px 14px;font-size:15px}
+.sales .hero .cover img{border:4px solid var(--ink);border-radius:28px;box-shadow:0 8px 0 var(--ink);transform:rotate(1.5deg);background:#fff}
+.pricebox{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:0 5px 0 var(--ink);padding:14px 18px;margin-bottom:6px}
+.pricebox .pr{display:block;font-family:"Luckiest Guy",Outfit,sans-serif;font-size:38px;color:var(--green);line-height:1}
+.pricebox .pm{font-size:14px;color:var(--muted);font-weight:700}
+.btn.big{font-size:18px;padding:14px 22px}
+.wrap.narrow{max-width:820px}
+.mock{margin-top:18px;border-radius:20px}
+.pages{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pages.n4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:900px){.pages,.pages.n4{grid-template-columns:1fr 1fr}}
+.pg{margin:0}
+.pg img{border:3px solid var(--ink);border-radius:10px;box-shadow:0 6px 0 var(--ink);background:#fff}
+.pg figcaption{margin-top:14px;font-size:15.5px;color:var(--muted)}
+.pg figcaption b{display:block;color:var(--ink);font-size:18px;margin-bottom:2px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media (max-width:720px){.gallery{grid-template-columns:repeat(2,1fr)}}
+.gallery img{border:3px solid var(--ink);border-radius:10px;background:#fff}
+ol.lessons{list-style:none;counter-reset:l;padding:0;margin:20px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:620px){ol.lessons{grid-template-columns:1fr}}
+ol.lessons li{counter-increment:l;background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:10px 14px 10px 54px;position:relative}
+ol.lessons li:before{content:counter(l);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--yel);border:2.5px solid var(--ink);display:grid;place-items:center;font:400 16px "Luckiest Guy",Outfit,sans-serif;padding-top:2px}
+ol.lessons b{display:block}
+ol.lessons span{font-size:14px;color:var(--muted)}
+ul.checks{list-style:none;padding:0;margin:0 0 24px}
+ul.checks li{padding-left:30px;position:relative;margin:6px 0}
+ul.checks li:before{content:"✓";position:absolute;left:4px;color:var(--green);font-weight:700}
+.btns.center{justify-content:center}
+.kitbooks{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:20px 0}
+@media (max-width:620px){.kitbooks{grid-template-columns:1fr}}
+.kb{background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:0 5px 0 var(--ink);padding:16px}
+.kb img{border-radius:12px;margin-bottom:10px}
+.kb h3{margin:0;font-size:20px}
+.kb p{margin:2px 0 8px;color:var(--blue);font-weight:700;font-size:14px}
+.kb ol{margin:0;padding-left:22px;font-size:15px}
+.save{text-align:center;font-size:19px;margin:0 0 20px}
+.upsell{display:grid;grid-template-columns:260px 1fr;gap:30px;align-items:center}
+.upsell img{border:3px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 var(--ink)}
+@media (max-width:640px){.upsell{grid-template-columns:1fr}.upsell img{max-width:240px}}
+.faq details{background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:12px 16px;margin:10px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin:8px 0 0;color:var(--muted)}
+.final{text-align:center}
+.stickybuy{display:none}
+@media (max-width:720px){
+  .sales .nav .navbuy{display:none}
+  .stickybuy{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:3px solid var(--ink)}
+  .stickybuy span{font-family:"Luckiest Guy",Outfit,sans-serif;font-size:24px;color:var(--green)}
+  .stickybuy .btn{margin-left:auto;flex:1;max-width:240px}
+  .sales footer{padding-bottom:110px}
+}
