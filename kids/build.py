@@ -1,0 +1,285 @@
+#!/usr/bin/env python3
+"""Generates the Kingdom Kids hotsite pages (kids/en, kids/es, kids/pt and the language chooser)."""
+import html, os, sys
+
+ROOT = sys.argv[1]  # path to the repo's kids/ folder
+BASE = "https://kingdomapps.net/kids/"
+
+ETSY = "https://www.etsy.com/listing/"
+AMZ = "https://www.amazon.com/dp/"
+LINKS = {
+    "lp_en": ETSY + "4636957310", "lp_es": ETSY + "4636976813", "lp_bi": ETSY + "4636980054",
+    "xm_en": ETSY + "4638303528", "xm_es": ETSY + "4638306337", "xm_bi": ETSY + "4638308122",
+    "fa_en": ETSY + "4640358161", "fa_es": ETSY + "4640358267", "fa_bi": ETSY + "4640350524",
+    "book_en": AMZ + "B0HW66P2W2", "book_es": AMZ + "B0HW6PQPN4",
+    "shop": "https://kingdomkidsministry.etsy.com",
+    "ig": "https://www.instagram.com/kingdom.kids.ministry/",
+    "pin": "https://www.pinterest.com/kingdomkidsministry/",
+}
+
+GA = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-NJ030BJ0Z8"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NJ030BJ0Z8');</script>"""
+
+TAIL_JS = """<script>
+(function(){
+  var lang=document.documentElement.lang.slice(0,2);
+  document.querySelectorAll('.langs a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('kk-lang',a.dataset.l);}catch(e){}});});
+  try{localStorage.setItem('kk-lang',lang);}catch(e){}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]'); if(!a||a.host===location.host)return;
+    var store=/amazon\\./.test(a.host)?'amazon':/etsy\\./.test(a.host)?'etsy':/hotmart|kiwify/.test(a.host)?'br_checkout':a.host;
+    try{gtag('event','click_store',{store:store,link_url:a.href,page_lang:lang,page:'hotsite'});}catch(err){}
+  },true);
+})();
+</script>"""
+
+def hreflangs():
+    out = [f'<link rel="alternate" hreflang="{l}" href="{BASE}{l}/" />' for l in ("en", "es", "pt")]
+    out.append(f'<link rel="alternate" hreflang="x-default" href="{BASE}" />')
+    return "\n".join(out)
+
+def btn(label, href=None, cls=""):
+    if not href:
+        return f'<span class="btn off" aria-disabled="true">{label}</span>'
+    return f'<a class="btn {cls}" href="{href}" target="_blank" rel="noopener">{label}</a>'
+
+T = {
+ "en": dict(
+  html_lang="en", locale="en_US",
+  title="Kingdom Kids · Printable Bible lessons & coloring books for kids 4–12",
+  desc="Ready-to-print Bible series for kids 4–12: The Lord's Prayer, The True Christmas and Family: God's Gift. Guide, activities for 3 age groups, coloring pages and family devotionals. Plus Bible coloring books on Amazon.",
+  nav=("Lessons", "Coloring books", "How it works", "About"),
+  h1="Bible lessons kids <em>love</em>",
+  lead="Ready-to-print Bible series for kids 4–12, for children's ministry, homeschool and family devotions. In English and Spanish.",
+  cta=("See the lessons", "Coloring books"),
+  chips=("⛪ Children's ministry", "🏠 Homeschool", "👨‍👩‍👧 Family devotions", "🖨️ Instant PDF"),
+  hero_alt="A family reading the Bible and singing together in the living room",
+  les_h="Printable Bible series",
+  les_sub="Each series is one PDF: a guide for whoever teaches, activities for 3 age groups (4–6, 7–9, 10–12), coloring pages and family devotionals.",
+  series=[
+   ("lords-prayer.jpg", "The Lord's Prayer", "10 lessons · ages 4–12", "Teach kids to pray the way Jesus taught, one line of the prayer at a time.", [("Buy on Etsy", "lp_en", ""), ("Bilingual EN + ES", "lp_bi", "g")]),
+   ("christmas.jpg", "The True Christmas", "5 lessons · ages 4–12", "The star, the manger, the gift, the angel and the party: every Christmas symbol points to Jesus.", [("Buy on Etsy", "xm_en", ""), ("Bilingual EN + ES", "xm_bi", "g")]),
+   ("family.jpg", "Family: God's Gift", "6 lessons · ages 4–12", "From the first family in Eden to God's big family in Jesus.", [("Buy on Etsy", "fa_en", ""), ("Bilingual EN + ES", "fa_bi", "g")]),
+  ],
+  shop="See the whole Etsy shop →",
+  books_h="Bible coloring books",
+  books_sub="Printed and shipped by Amazon. No printer needed.",
+  books=[
+   ("book-en.jpg", "The Lord's Prayer", "Bible coloring book for kids · English", "Buy on Amazon", "book_en"),
+   ("book-es.jpg", "El Padre Nuestro", "Spanish edition", "Buy on Amazon", "book_es"),
+   ("book-pt.jpg", "O Pai Nosso", "Portuguese edition", "Coming soon", None),
+  ],
+  how_h="How it works",
+  steps=[("Choose", "Pick a series and your language: English, Spanish or both."), ("Download", "The PDF arrives right after purchase. Nothing ships, nothing to wait for."), ("Print and teach", "Print the pages you need and teach at church or at home.")],
+  about_h="Who we are",
+  about="Kingdom Kids is made by Feijão and Suzana Costa, children's pastors in São Paulo, Brazil. Every series comes from real ministry with kids, illustrated with a diverse crew of characters children can see themselves in.",
+  about_alt="Kids holding hands in a prayer circle",
+  foot="Bible lessons for kids, in English, Spanish and Portuguese.",
+  quick="Quick links",
+ ),
+ "es": dict(
+  html_lang="es", locale="es_ES",
+  title="Kingdom Kids · Lecciones bíblicas imprimibles y libros para colorear para niños de 4 a 12 años",
+  desc="Series bíblicas listas para imprimir para niños de 4 a 12 años: El Padre Nuestro, La Verdadera Navidad y Familia: Regalo de Dios. Guía, actividades para 3 edades, dibujos para colorear y devocionales familiares. Y libros bíblicos para colorear en Amazon.",
+  nav=("Lecciones", "Libros para colorear", "Cómo funciona", "Quiénes somos"),
+  h1="Lecciones bíblicas que los niños <em>aman</em>",
+  lead="Series bíblicas listas para imprimir para niños de 4 a 12 años, para el ministerio infantil, la escuela en casa y el devocional en familia. En español e inglés.",
+  cta=("Ver las lecciones", "Libros para colorear"),
+  chips=("⛪ Ministerio infantil", "🏠 Escuela en casa", "👨‍👩‍👧 Devocional en familia", "🖨️ PDF inmediato"),
+  hero_alt="Una familia leyendo la Biblia y cantando juntos en la sala",
+  les_h="Series bíblicas imprimibles",
+  les_sub="Cada serie es un PDF: guía para quien enseña, actividades para 3 edades (4–6, 7–9, 10–12), dibujos para colorear y devocionales familiares.",
+  series=[
+   ("lords-prayer-es.jpg", "El Padre Nuestro", "10 lecciones · 4 a 12 años", "Enseña a los niños a orar como Jesús enseñó, una frase de la oración a la vez.", [("Comprar en Etsy", "lp_es", "r"), ("Bilingüe EN + ES", "lp_bi", "g")]),
+   ("christmas-es.jpg", "La Verdadera Navidad", "5 lecciones · 4 a 12 años", "La estrella, el pesebre, el regalo, el ángel y la fiesta: cada símbolo de la Navidad lleva a Jesús.", [("Comprar en Etsy", "xm_es", "r"), ("Bilingüe EN + ES", "xm_bi", "g")]),
+   ("family-es.jpg", "Familia: Regalo de Dios", "6 lecciones · 4 a 12 años", "Desde la primera familia en el Edén hasta la gran familia de Dios en Jesús.", [("Comprar en Etsy", "fa_es", "r"), ("Bilingüe EN + ES", "fa_bi", "g")]),
+  ],
+  shop="Ver toda la tienda en Etsy →",
+  books_h="Libros bíblicos para colorear",
+  books_sub="Impresos y enviados por Amazon. No necesitas impresora.",
+  books=[
+   ("book-es.jpg", "El Padre Nuestro", "Libro bíblico para colorear · español", "Comprar en Amazon", "book_es"),
+   ("book-en.jpg", "The Lord's Prayer", "Edición en inglés", "Comprar en Amazon", "book_en"),
+   ("book-pt.jpg", "O Pai Nosso", "Edición en portugués", "Muy pronto", None),
+  ],
+  how_h="Cómo funciona",
+  steps=[("Elige", "Escoge una serie y tu idioma: español, inglés o los dos."), ("Descarga", "El PDF llega justo después de la compra. Sin envíos, sin esperas."), ("Imprime y enseña", "Imprime las páginas que necesites y enseña en la iglesia o en casa.")],
+  about_h="Quiénes somos",
+  about="Kingdom Kids es hecho por Feijão y Suzana Costa, pastores del ministerio infantil en São Paulo, Brasil. Cada serie nace del ministerio real con niños, ilustrada con un grupo diverso de personajes en los que los niños pueden verse.",
+  about_alt="Niños tomados de la mano en un círculo de oración",
+  foot="Lecciones bíblicas para niños, en español, inglés y portugués.",
+  quick="Enlaces rápidos",
+ ),
+ "pt": dict(
+  html_lang="pt-BR", locale="pt_BR",
+  title="Kingdom Kids · Séries bíblicas para imprimir e livros de colorir para crianças de 4 a 12 anos",
+  desc="Seus filhos estão em casa? Discipule enquanto eles brincam. Séries bíblicas prontas para imprimir para crianças de 4 a 12 anos: O Pai Nosso, O Verdadeiro Natal e Família, Presente de Deus.",
+  nav=("Séries", "Livros de colorir", "Como funciona", "Quem somos"),
+  h1="Discipule enquanto eles <em>brincam</em>",
+  lead="Seus filhos estão em casa nas férias? Séries bíblicas prontas para imprimir, para crianças de 4 a 12 anos: histórias, atividades, desenhos para colorir e devocionais em família.",
+  cta=("Ver as séries", "Livros de colorir"),
+  chips=("🏠 Em casa, nas férias", "⛪ Ministério infantil", "👨‍👩‍👧 Devocional em família", "🖨️ PDF para imprimir"),
+  hero_alt="Uma família lendo a Bíblia e cantando junta na sala",
+  les_h="Séries bíblicas para imprimir",
+  les_sub="Cada série vem em um PDF: guia para quem ministra, atividades para 3 faixas etárias (4–6, 7–9, 10–12), desenhos para colorir e devocionais em família.",
+  series=[
+   ("lords-prayer-pt.jpg", "O Pai Nosso", "10 lições · 4 a 12 anos", "Ensine as crianças a orar como Jesus ensinou, uma frase da oração de cada vez.", [("Em breve", None, "")]),
+   ("family-pt.jpg", "Família, Presente de Deus", "6 lições · 4 a 12 anos", "Da primeira família, no Éden, à grande família de Deus em Jesus.", [("Em breve", None, "")]),
+   ("christmas-pt.jpg", "O Verdadeiro Natal", "5 lições · 4 a 12 anos", "A estrela, a manjedoura, o presente, o anjo e a festa: cada símbolo do Natal aponta para Jesus.", [("Em breve", None, "")]),
+  ],
+  shop=None,
+  books_h="Livros de colorir",
+  books_sub="Impressos e enviados pela Amazon.",
+  books=[
+   ("book-pt.jpg", "O Pai Nosso", "Livro de colorir · português", "Em breve", None),
+   ("book-en.jpg", "The Lord's Prayer", "Edição em inglês (Amazon EUA)", "Ver na Amazon", "book_en"),
+   ("book-es.jpg", "El Padre Nuestro", "Edição em espanhol (Amazon EUA)", "Ver na Amazon", "book_es"),
+  ],
+  how_h="Como funciona",
+  steps=[("Escolha", "Escolha a série que combina com o momento da sua família ou do seu ministério."), ("Baixe", "O PDF chega logo depois da compra. Sem frete, sem espera."), ("Imprima e use", "Imprima as páginas que precisar e use em casa ou na igreja.")],
+  about_h="Quem somos",
+  about="A Kingdom Kids é feita por Feijão e Suzana Costa, pastores do ministério infantil em São Paulo. Cada série nasce do ministério real com crianças, ilustrada com uma turma diversa de personagens em que as crianças se reconhecem.",
+  about_alt="Crianças de mãos dadas numa roda de oração",
+  foot="Séries bíblicas para crianças, em português, inglês e espanhol.",
+  quick="Links rápidos",
+ ),
+}
+
+def page(l):
+    t = T[l]; e = html.escape
+    langs = "".join(f'<a href="../{k}/" data-l="{k}" hreflang="{k}"{" aria-current=true" if k == l else ""}>{k.upper()}</a>' for k in ("pt", "en", "es"))
+    cards = []
+    for img, name, meta, desc, bts in t["series"]:
+        b = "".join(btn(lbl, LINKS.get(key) if key else None, cls) for lbl, key, cls in bts)
+        cards.append(f'''<article class="card"><div class="img"><img src="../img/{img}" alt="{e(name)}" loading="lazy" /></div>
+<div class="body"><h3>{e(name)}</h3><div class="meta">{e(meta)}</div><p>{e(desc)}</p><div class="btns">{b}</div></div></article>''')
+    books = []
+    for img, name, desc, lbl, key in t["books"]:
+        books.append(f'''<div class="book"><img src="../img/{img}" alt="{e(name)}" loading="lazy" /><h3>{e(name)}</h3><p>{e(desc)}</p>{btn(lbl, LINKS.get(key) if key else None, "y")}</div>''')
+    steps = "".join(f'<div class="step"><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a, b in t["steps"])
+    shop = f'<p style="text-align:center;margin:28px 0 0">{btn(t["shop"], LINKS["shop"], "w")}</p>' if t["shop"] else ""
+    chips = "".join(f'<span class="chip">{e(c)}</span>' for c in t["chips"])
+    n = t["nav"]
+    return f'''<!DOCTYPE html>
+<html lang="{t["html_lang"]}">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#F7B500" />
+<title>{e(t["title"])}</title>
+<meta name="description" content="{e(t["desc"])}" />
+<link rel="canonical" href="{BASE}{l}/" />
+{hreflangs()}
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="{t["locale"]}" />
+<meta property="og:site_name" content="Kingdom Kids" />
+<meta property="og:url" content="{BASE}{l}/" />
+<meta property="og:title" content="{e(t["title"])}" />
+<meta property="og:description" content="{e(t["desc"])}" />
+<meta property="og:image" content="{BASE}img/hero.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="../img/logo.jpg" type="image/jpeg" />
+<link rel="preload" href="../fonts/luckiest-guy.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="../assets/kids.css" />
+{GA}
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="./"><img src="../img/logo.jpg" alt="" width="42" height="42" /><span>Kingdom Kids</span></a>
+  <nav class="links"><a href="#lessons">{e(n[0])}</a><a href="#books">{e(n[1])}</a><a href="#how">{e(n[2])}</a><a href="#about">{e(n[3])}</a></nav>
+  <div class="langs" aria-label="Language">{langs}</div>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <h1 class="display">{t["h1"]}</h1>
+    <p class="lead">{e(t["lead"])}</p>
+    <div class="btns"><a class="btn y" href="#lessons">{e(t["cta"][0])}</a><a class="btn w" href="#books">{e(t["cta"][1])}</a></div>
+    <div class="chips">{chips}</div>
+  </div>
+  <div class="pic"><img src="../img/hero.jpg" alt="{e(t["hero_alt"])}" width="1400" height="788" /></div>
+</div></section>
+
+<section class="block" id="lessons"><div class="wrap">
+  <h2>{e(t["les_h"])}</h2>
+  <p class="sub">{e(t["les_sub"])}</p>
+  <div class="grid">{"".join(cards)}</div>
+  {shop}
+</div></section>
+
+<section class="block alt" id="books"><div class="wrap">
+  <h2>{e(t["books_h"])}</h2>
+  <p class="sub">{e(t["books_sub"])}</p>
+  <div class="books">{"".join(books)}</div>
+</div></section>
+
+<section class="block" id="how"><div class="wrap">
+  <h2>{e(t["how_h"])}</h2>
+  <div class="steps" style="margin-top:20px">{steps}</div>
+</div></section>
+
+<section class="block alt" id="about"><div class="wrap about">
+  <img src="../img/praying.jpg" alt="{e(t["about_alt"])}" />
+  <div><h2>{e(t["about_h"])}</h2><p class="sub" style="margin:0">{e(t["about"])}</p></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="btns">{btn("Instagram", LINKS["ig"], "r")}{btn("Pinterest", LINKS["pin"], "r")}<a class="btn w" href="../links/">{e(t["quick"])}</a></div>
+  <p>{e(t["foot"])}<br />© <span id="y">2026</span> Kingdom Kids · <a href="https://kingdomapps.net/">Kingdom Apps</a></p>
+</div></footer>
+{TAIL_JS}
+</body>
+</html>
+'''
+
+CHOOSER = f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#F7B500" />
+<title>Kingdom Kids · Bible lessons for kids · Lecciones bíblicas · Séries bíblicas</title>
+<meta name="description" content="Printable Bible lessons and coloring books for kids 4–12 in English, Spanish and Portuguese." />
+<link rel="canonical" href="{BASE}" />
+{hreflangs()}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Kingdom Kids" />
+<meta property="og:url" content="{BASE}" />
+<meta property="og:title" content="Kingdom Kids" />
+<meta property="og:description" content="Printable Bible lessons and coloring books for kids 4–12 · English · Español · Português" />
+<meta property="og:image" content="{BASE}img/hero.jpg" />
+<link rel="icon" href="img/logo.jpg" type="image/jpeg" />
+<script>
+(function(){{
+  var p=new URLSearchParams(location.search).get('lang'), l=null;
+  if(p==='stay')return;
+  try{{l=localStorage.getItem('kk-lang');}}catch(e){{}}
+  if(p==='en'||p==='es'||p==='pt')l=p;
+  if(!l){{var n=(navigator.language||'en').toLowerCase();l=n.indexOf('pt')===0?'pt':n.indexOf('es')===0?'es':'en';}}
+  location.replace(l+'/'+location.hash);
+}})();
+</script>
+<link rel="stylesheet" href="assets/kids.css" />
+<style>@font-face{{font-family:"Luckiest Guy";src:url(fonts/luckiest-guy.woff2) format("woff2")}}@font-face{{font-family:Outfit;font-weight:700;src:url(fonts/outfit-latin-700-normal.woff2) format("woff2")}}</style>
+{GA}
+</head>
+<body>
+<main class="chooser"><div>
+  <img class="logo" src="img/logo.jpg" alt="Kingdom Kids" />
+  <h1 class="display">Kingdom Kids</h1>
+  <p>Bible lessons for kids · Lecciones bíblicas para niños · Séries bíblicas para crianças</p>
+  <div class="btns">
+    <a class="btn y" href="en/" onclick="try{{localStorage.setItem('kk-lang','en')}}catch(e){{}}">🇺🇸 English</a>
+    <a class="btn r" href="es/" onclick="try{{localStorage.setItem('kk-lang','es')}}catch(e){{}}">🇪🇸 Español</a>
+    <a class="btn g" href="pt/" onclick="try{{localStorage.setItem('kk-lang','pt')}}catch(e){{}}">🇧🇷 Português</a>
+  </div>
+</div></main>
+</body>
+</html>
+'''
+
+for l in ("en", "es", "pt"):
+    os.makedirs(os.path.join(ROOT, l), exist_ok=True)
+    open(os.path.join(ROOT, l, "index.html"), "w").write(page(l))
+open(os.path.join(ROOT, "index.html"), "w").write(CHOOSER)
+print("ok")
