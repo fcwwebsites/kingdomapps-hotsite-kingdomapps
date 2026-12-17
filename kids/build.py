@@ -14,6 +14,7 @@ LINKS = {
     "book_en": AMZ + "B0HW66P2W2", "book_es": AMZ + "B0HW6PQPN4",
     "hm_pn_colorir": "https://pay.hotmart.com/D109034180M",
     "hm_fa_colorir": "https://pay.hotmart.com/D109036759E",
+    "hm_kit_colorir": "https://pay.hotmart.com/S109036872Q",
     "shop": "https://kingdomkidsministry.etsy.com",
     "ig": "https://www.instagram.com/kingdom.kids.ministry/",
     "pin": "https://www.pinterest.com/kingdomkidsministry/",
@@ -128,6 +129,7 @@ T = {
   fam=[
    ("book-pt.jpg", "O Pai Nosso", "Livro de colorir · 10 lições · 4 a 12 anos", "Uma frase da oração que Jesus ensinou em cada lição, para colorir, completar e orar.", [("Comprar · R$ 14,90", "hm_pn_colorir", "y")]),
    ("book-familia-pt.jpg", "Família, Presente de Deus", "Livro de colorir · 6 lições · 4 a 12 anos", "Da primeira família, no Éden, à grande família de Deus em Jesus.", [("Comprar · R$ 12,90", "hm_fa_colorir", "y")]),
+   ("book-kit-pt.jpg", "Kit com os 2 livros", "Livro de colorir · 16 lições · 4 a 12 anos", "O Pai Nosso + Família, Presente de Deus juntos, por um preço menor.", [("Comprar · R$ 22,90", "hm_kit_colorir", "g")]),
   ],
   les_h="Para o ministério infantil",
   les_sub="Séries completas para quem ministra: guia da ministração, atividades para 3 faixas etárias (4–6, 7–9, 10–12), desenhos para colorir e devocionais para as famílias levarem para casa.",
@@ -176,7 +178,7 @@ def page(l):
         fam = f'''<section class="block" id="familias"><div class="wrap">
   <h2>{e(t["fam_h"])}</h2>
   <p class="sub">{e(t["fam_sub"])}</p>
-  <div class="grid two">{render_cards(t["fam"])}</div>
+  <div class="grid{" two" if len(t["fam"])<3 else ""}">{render_cards(t["fam"])}</div>
 </div></section>
 '''
     books_sec = ""
