@@ -136,6 +136,11 @@ def page(slug, p):
   <div class="btns"><a class="btn y" href="{PAY["kit"]}">Quero o kit · R$ 22,90</a><a class="btn w" href="../kit-livros-de-colorir/">Ver o kit</a></div></div>
 </div></section>'''
     sticky_label = "Comprar o kit" if key == "kit" else "Comprar"
+    alts = ""
+    if key == "kit":
+        alts = f'''<div class="alts"><span>Prefere um livro só?</span>
+<a href="../pai-nosso/"><img src="../../img/book-pt.jpg" alt="" width="60" height="78" /><b>O Pai Nosso</b><em>R$ 14,90</em></a>
+<a href="../familia/"><img src="../../img/book-familia-pt.jpg" alt="" width="60" height="60" /><b>Família, Presente de Deus</b><em>R$ 12,90</em></a></div>'''
     return f'''<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -169,7 +174,7 @@ def page(slug, p):
     <h1 class="display">{p["h1"]}</h1>
     <p class="lead">{e(p["lead"])}</p>
     <div class="pricebox"><div><span class="pr">R$ {p["price"]}</span><span class="pm">PDF para imprimir · acesso imediato</span></div>{buy}</div>
-    <div class="chips">{chips}</div>
+    {alts}<div class="chips">{chips}</div>
   </div>
   <div class="cover"><img src="../../img/{p["cover"]}" alt="{e(p["title"])}" width="600" height="600" /></div>
 </div></section>
