@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /kids/pt/amostra/
+Disallow: /kids/downloads/
 
 Sitemap: https://kingdomapps.net/sitemap.xml
