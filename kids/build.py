@@ -11,7 +11,7 @@ LINKS = {
     "lp_en": ETSY + "4636957310", "lp_es": ETSY + "4636976813", "lp_bi": ETSY + "4636980054",
     "xm_en": ETSY + "4638303528", "xm_es": ETSY + "4638306337", "xm_bi": ETSY + "4638308122",
     "fa_en": ETSY + "4640358161", "fa_es": ETSY + "4640358267", "fa_bi": ETSY + "4640350524",
-    "book_en": AMZ + "B0HW66P2W2", "book_es": AMZ + "B0HW6PQPN4",
+    "book_en": AMZ + "B0HW6PQPN4", "book_es": AMZ + "B0HW66P2W2",
     "hm_pn_colorir": "https://pay.hotmart.com/D109034180M",
     "hm_fa_colorir": "https://pay.hotmart.com/D109036759E",
     "hm_kit_colorir": "https://pay.hotmart.com/S109036872Q",
