@@ -22,8 +22,7 @@ P = {
 
 def form(fid):
     # Código do formulário do Hotmart Send (mesma estrutura do "Copiar código"), só com classes de estilo
-    return f'''<script src="//send.hotmart.com/static/js/recaptcha.min.js"></script>
-<form class="kkform" klicksend-form-id='{fid}' autocomplete='off' method="post" action="//handler.send.hotmart.com/subscription/{fid}?hotfeature=53">
+    return f'''<form class="kkform" klicksend-form-id='{fid}' autocomplete='off' method="post" action="//handler.send.hotmart.com/subscription/{fid}?hotfeature=53">
   <label for="first_name">Seu primeiro nome</label>
   <input type="text" autocomplete="off" name="first_name" id="first_name" placeholder="Ex.: Maria" value="" >
   <label for="email">Seu melhor e-mail</label>
@@ -31,7 +30,7 @@ def form(fid):
   <div klicksend-gdpr-text class="gdpr"><p>Esses dados serão utilizados para entrarmos em contato com você e disponibilizarmos mais conteúdos e ofertas. Caso você não queira mais receber os nossos e-mails, cada e-mail que você receber incluirá ao final um link que poderá ser usado para remover o seu e-mail da nossa lista de distribuição.</p><p>Para mais informações, acesse: <a href="https://hotmart.com/pt-br/legal/privacidade-de-dados/" target="_blank" rel="noopener">hotmart.com/pt-br/legal/privacidade-de-dados</a></p></div>
   <div class="agree"><input type="checkbox" autocomplete="off" name="gdpr" id="gdpr" value="Concordo em receber os e-mails" required> <label for="gdpr">Concordo em receber os e-mails</label></div>
   <div style="position: absolute; left: -5000px;" aria-hidden="true"><input type="text" autocomplete='new-password' name="b_{fid}" tabindex="-1" value=""></div>
-  <button klicksend-form-submit-id='{fid}' class="g-recaptcha btn g big">Quero a amostra grátis</button>
+  <button klicksend-form-submit-id='{fid}' class="btn g big">Quero a amostra grátis</button>
   <script>
   var pageParams = new URLSearchParams(window.location.search);
   var form = document.querySelector('form[klicksend-form-id="{fid}"]');
