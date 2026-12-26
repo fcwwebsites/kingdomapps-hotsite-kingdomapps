@@ -13,4 +13,7 @@ Site público em https://kingdomapps.net/ (domínio próprio via `CNAME`). `/v1/
 - `SHOW_VERSICULO` — exibe a seção Salmos 127:1 (ligado)
 - `SHOW_FORM` / `FORM_ENDPOINT` — formulário de interesse (desligado até existir o endpoint do Apps Script)
 
+## Anúncios (Kerux)
+Um `<div class="anuncio" data-anuncio="faixa" hidden></div>` na página mostra a posição `faixa` do site `kingdomapps` no Kerux (código no fim de `assets/site.js`). As campanhas mudam no painel, em https://kerux.kingdomapps.net/painel. Não usamos anúncio nas páginas de venda (RSVP, Semear, Selecta, hotsites, Kids) nem na da Bíblia.
+
 Pages: branch `main`, pasta `/`. Prévia local: `python3 -m http.server 8765`.

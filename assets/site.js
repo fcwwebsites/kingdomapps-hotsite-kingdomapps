@@ -91,3 +91,23 @@ var WA_NUMERO = '5511947904394';
   var onScroll = function () { document.body.classList.toggle('scrolled', window.scrollY > 8); };
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 })();
+
+/* Anúncios próprios (Kerux Ads): só nas páginas com um espaço [data-anuncio].
+   As campanhas são trocadas no painel, sem mexer no site. Sem anúncio, o espaço
+   continua escondido. */
+(function () {
+  var espacos = document.querySelectorAll('[data-anuncio]');
+  if (!espacos.length) return;
+  (window.keruxFila = window.keruxFila || []).push(function () {
+    var ads = window.Kerux.init({ site: 'kingdomapps', chave: 'pk_a2f7d4d87451c5a0b6a62786', idioma: 'pt' });
+    Array.prototype.forEach.call(espacos, function (el) {
+      var alvo = document.createElement('div');
+      el.appendChild(alvo);
+      ads.mostrar(el.getAttribute('data-anuncio'), alvo).then(function (mostrou) { el.hidden = !mostrou; });
+    });
+  });
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://kerux.kingdomapps.net/sdk.js';
+  document.head.appendChild(s);
+})();
