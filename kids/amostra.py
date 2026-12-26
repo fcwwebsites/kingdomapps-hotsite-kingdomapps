@@ -2,8 +2,7 @@
 """Páginas de download das amostras grátis (destino das páginas de captura do Hotmart Pages).
 Gera kids/pt/amostra/<slug>/index.html (noindex). Uso: python3 kids/amostra.py kids"""
 import os, sys
-GA = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-NJ030BJ0Z8"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NJ030BJ0Z8');</script>"""
+GA = """<script src="https://id.kingdomapps.net/analytics.js" data-app="kids" defer></script>"""
 PAY = {"pn": "https://pay.hotmart.com/D109034180M", "fa": "https://pay.hotmart.com/D109036759E", "kit": "https://pay.hotmart.com/S109036872Q"}
 P = {
  "pai-nosso": dict(t="O Pai Nosso", cover="book-pt.jpg", lesson="Lição 1: Deus é o meu Pai", pdf="kingdom-kids-pai-nosso-amostra-gratis.pdf", pages="5 páginas", book="../../pai-nosso/",
@@ -90,7 +89,7 @@ def capture(slug, p):
   <div class="pages n{len(p["steps"])}">{steps}</div>
 </div></section>
 {buy_block(p, "../../")}
-<footer><div class="wrap"><p>Feito por Feijão e Suzana Costa, pastores do ministério infantil.<br />© 2026 Kingdom Kids · <a href="https://kingdomapps.net/">Kingdom Apps</a></p></div></footer>
+<footer><div class="wrap"><p>Feito por Feijão e Suzana Costa, pastores do ministério infantil.<br />© 2026 Kingdom Kids · <a href="https://kingdomapps.net/">Kingdom Apps</a> · <a href="https://kingdomapps.net/privacidade/" data-ka-cookies>Cookies</a></p></div></footer>
 <script>
 document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.host===location.host)return;try{{gtag('event','click_store',{{store:'br_checkout',link_url:a.href,page_lang:'pt',page:'amostra-gratis-{slug}'}});}}catch(err){{}}}},true);
 </script>
@@ -127,7 +126,7 @@ def page(slug, p):
   <div class="cover"><img src="../../../img/{p["cover"]}" alt="Capa do livro {p["t"]}" width="600" height="600" /></div>
 </div></section>
 {buy_block(p, "../../")}
-<footer><div class="wrap"><p>© 2026 Kingdom Kids · <a href="https://kingdomapps.net/">Kingdom Apps</a></p></div></footer>
+<footer><div class="wrap"><p>© 2026 Kingdom Kids · <a href="https://kingdomapps.net/">Kingdom Apps</a> · <a href="https://kingdomapps.net/privacidade/" data-ka-cookies>Cookies</a></p></div></footer>
 <script>
 document.getElementById('dl').addEventListener('click',function(){{try{{gtag('event','sample_download',{{sample:'{slug}'}});}}catch(e){{}}}});
 document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.host===location.host)return;try{{gtag('event','click_store',{{store:'br_checkout',link_url:a.href,page_lang:'pt',page:'amostra-{slug}'}});}}catch(err){{}}}},true);
