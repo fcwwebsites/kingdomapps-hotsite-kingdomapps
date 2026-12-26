@@ -14,8 +14,7 @@ PAY = {
     "fa": "https://pay.hotmart.com/D109036759E",
     "kit": "https://pay.hotmart.com/S109036872Q",
 }
-GA = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-NJ030BJ0Z8"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NJ030BJ0Z8');</script>"""
+GA = """<script src="https://id.kingdomapps.net/analytics.js" data-app="kids" defer></script>"""
 
 PN_LESSONS = [
     ("Deus é o meu Pai", "“Pai nosso, que estás nos céus!”"),
@@ -229,7 +228,7 @@ def page(slug, p):
 </div></section>
 
 <footer><div class="wrap">
-  <p><a href="../">Conheça todos os materiais da Kingdom Kids</a><br />© 2026 Kingdom Kids · <a href="https://kingdomapps.net/">Kingdom Apps</a></p>
+  <p><a href="../">Conheça todos os materiais da Kingdom Kids</a><br />© 2026 Kingdom Kids · <a href="https://kingdomapps.net/">Kingdom Apps</a> · <a href="https://kingdomapps.net/privacidade/" data-ka-cookies>Cookies</a></p>
 </div></footer>
 <div class="stickybuy"><span>R$ {p["price"]}</span><a class="btn g" href="{p["pay"]}">{sticky_label}</a></div>
 <script>

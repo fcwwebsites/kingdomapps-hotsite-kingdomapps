@@ -23,8 +23,7 @@ LINKS = {
     "pin": "https://www.pinterest.com/kingdomkidsministry/",
 }
 
-GA = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-NJ030BJ0Z8"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NJ030BJ0Z8');</script>"""
+GA = """<script src="https://id.kingdomapps.net/analytics.js" data-app="kids" defer></script>"""
 
 TAIL_JS = """<script>
 (function(){
@@ -255,7 +254,7 @@ def page(l):
 
 <footer><div class="wrap">
   <div class="btns">{btn("Instagram", LINKS["ig"], "r")}{btn("Pinterest", LINKS["pin"], "r")}<a class="btn w" href="../links/">{e(t["quick"])}</a></div>
-  <p>{e(t["foot"])}<br />© <span id="y">2026</span> Kingdom Kids · <a href="https://kingdomapps.net/">Kingdom Apps</a></p>
+  <p>{e(t["foot"])}<br />© <span id="y">2026</span> Kingdom Kids · <a href="https://kingdomapps.net/">Kingdom Apps</a> · <a href="https://kingdomapps.net/privacidade/" data-ka-cookies>Cookies</a></p>
 </div></footer>
 {TAIL_JS}
 </body>

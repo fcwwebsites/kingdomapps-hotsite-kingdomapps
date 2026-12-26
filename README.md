@@ -16,4 +16,7 @@ Site público em https://kingdomapps.net/ (domínio próprio via `CNAME`). `/v1/
 ## Anúncios (Kerux)
 Um `<div class="anuncio" data-anuncio="faixa" hidden></div>` na página mostra a posição `faixa` do site `kingdomapps` no Kerux (código no fim de `assets/site.js`). As campanhas mudam no painel, em https://kerux.kingdomapps.net/painel. Não usamos anúncio nas páginas de venda (RSVP, Semear, Selecta, hotsites, Kids) nem na da Bíblia.
 
+## Analytics e cookies
+Todas as páginas carregam `https://id.kingdomapps.net/analytics.js` (repositório `kingdomapps-design`), que mostra o aviso de cookies e só liga o Google Analytics depois do "Aceitar". O link "Cookies" do rodapé (`data-ka-cookies`) reabre o aviso. Não colar o código do Google direto nas páginas.
+
 Pages: branch `main`, pasta `/`. Prévia local: `python3 -m http.server 8765`.
