@@ -7,6 +7,8 @@ Uso: python3 kids/series.py kids
 """
 import os, sys
 from html import escape as e
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from seo import product_ld
 
 BASE = "https://kingdomapps.net/kids/"
 GA = """<script src="https://id.kingdomapps.net/analytics.js" data-app="kids" defer></script>"""
@@ -19,6 +21,10 @@ PAY = {
     "lpa": "https://pay.hotmart.com/K109333826E",
     "ppa": "https://pay.hotmart.com/N109333851S",
     "lic": "https://pay.hotmart.com/E109333873E",
+    "ppn": "https://pay.hotmart.com/U109338943L",
+    "lpn": "https://pay.hotmart.com/D109339069I",
+    "pfa": "https://pay.hotmart.com/E109339084Q",
+    "lfa": "https://pay.hotmart.com/T109339103X",
 }
 
 # Página de captura (Hotmart Send) de cada amostra; gerada por amostra.py
@@ -161,6 +167,81 @@ PRODUCTS = {
         sample=None, sample_lesson=None,
         related=("../serie-pascoa/", "A série completa com as 6 lições de Páscoa", "R$ 19,90"),
     ),
+    "pai-nosso-paginas-de-colorir": dict(
+        key="ppn", kind="avulso", price="7,90", cover="vendas/ppn-cover.jpg",
+        title="O Pai Nosso · Páginas de colorir e atividades bíblicas para crianças",
+        desc="20 páginas do Pai Nosso para colorir e brincar, para crianças de 4 a 9 anos, uma frase da oração de cada vez. PDF para imprimir.",
+        h1="O <em>Pai Nosso</em> em 20 páginas para colorir",
+        lead="Uma frase da oração que Jesus ensinou em cada página, do “Pai nosso” ao “Amém”: uma versão para 4 a 6 anos e outra para 7 a 9 anos. Para usar no ministério infantil ou em casa.",
+        chips=["4 a 9 anos", "20 páginas", "10 frases da oração", "Imprime em casa"],
+        pain_h="Para as crianças aprenderem a orar",
+        pain="Um material curto para quando você quer ensinar a oração que Jesus ensinou sem preparar uma aula inteira: na Escola Bíblica, no culto infantil ou em casa com os filhos.",
+        steps=[("ppn-s1.jpg", "4 a 6 anos", "Desenho grande para colorir, cobrir a palavra, versículo curto e oração."),
+               ("ppn-s2.jpg", "7 a 9 anos", "Cena para colorir, exercícios, versículo para completar e a própria oração.")],
+        gallery=[f"ppn-g{i}.jpg" for i in range(1, 9)], gal_h="Algumas das 20 páginas",
+        lessons=[("Deus é o meu Aba!", ""), ("O nome de Deus é santo!", ""), ("Jesus é Rei!", ""), ("Eu posso obedecer!", ""),
+                 ("Deus me dá o pão!", ""), ("Eu te perdoo!", ""), ("Fuja do anzol!", ""), ("Eu te louvo, Deus!", ""),
+                 ("Amém!", ""), ("Vamos orar!", "")],
+        extra=["10 páginas para 4 a 6 anos", "10 páginas para 7 a 9 anos"],
+        sample="kingdom-kids-serie-pai-nosso-licao-1-gratis.pdf", sample_lesson="Lição 1 da série O Pai Nosso",
+        related=("../pai-nosso/", "Livro de colorir O Pai Nosso", "R$ 14,90"),
+    ),
+    "licao-perdoa-nos": dict(
+        key="lpn", kind="avulso", price="7,90", cover="vendas/lpn-cover.jpg",
+        title="Perdoa-nos · Lição sobre o perdão para o ministério infantil",
+        desc="Uma lição completa e pronta para ministrar sobre o perdão (Mateus 6:12), para crianças de 4 a 12 anos: guia, atividades por idade e devocional em família. PDF para imprimir.",
+        h1="Uma lição pronta sobre o <em>perdão</em>",
+        lead="“Perdoa-nos as nossas dívidas, assim como nós temos perdoado aos nossos devedores” (Mateus 6:12). A lição 6 da série O Pai Nosso, sozinha: guia de quem ministra, atividades para três faixas etárias e devocional em família.",
+        chips=["4 a 12 anos", "1 lição", "9 páginas", "45 a 50 minutos"],
+        pain_h="Para quando você precisa de uma lição só",
+        pain="As crianças vão entender que Deus nos perdoa por meio de Jesus e nos pede para perdoar os outros, mesmo quando é difícil. É só imprimir e ministrar.",
+        steps=[("lpn-s1.jpg", "Capa da lição", "O tema, o versículo e o que vem na lição."),
+               ("lpn-s2.jpg", "Guia de quem ministra", "Objetivo, versículos, abertura, músicas, história, convite e oração."),
+               ("lpn-s3.jpg", "Atividades por idade", "Páginas para 4 a 6, 7 a 9 e 10 a 12 anos."),
+               ("lpn-s4.jpg", "Devocional em família", "Para as famílias continuarem em casa durante a semana.")],
+        gallery=[], gal_h="",
+        lessons=None,
+        extra=["Capa da lição", "Guia de 2 páginas para quem ministra", "Atividades para 4–6, 7–9 e 10–12 anos", "Devocional em família com quadro de 7 dias", "Página Como usar, com roteiro de 45 a 50 minutos"],
+        sample=None, sample_lesson=None,
+        related=("../serie-pai-nosso/", "A série completa com as 10 lições do Pai Nosso", "R$ 19,90"),
+    ),
+    "familia-paginas-de-colorir": dict(
+        key="pfa", kind="avulso", price="7,90", cover="vendas/pfa-cover.jpg",
+        title="Família, Presente de Deus · Páginas de colorir e atividades bíblicas para crianças",
+        desc="12 páginas sobre o plano de Deus para a família para colorir e brincar, para crianças de 4 a 9 anos. 6 histórias bíblicas. PDF para imprimir.",
+        h1="A <em>família</em> é ideia de Deus: 12 páginas para colorir",
+        lead="Seis histórias bíblicas sobre a família em páginas para colorir e atividades: uma versão para 4 a 6 anos e outra para 7 a 9 anos. Para usar no ministério infantil ou em casa.",
+        chips=["4 a 9 anos", "12 páginas", "6 histórias", "Imprime em casa"],
+        pain_h="Um tema que toca a casa de cada criança",
+        pain="Um material curto para falar de família com as crianças: no Dia das Mães, no Dia dos Pais, na Escola Bíblica ou em casa.",
+        steps=[("pfa-s1.jpg", "4 a 6 anos", "Desenho grande para colorir, cobrir a palavra, versículo curto e oração."),
+               ("pfa-s2.jpg", "7 a 9 anos", "Cena para colorir, exercícios, versículo para completar e desenho.")],
+        gallery=[f"pfa-g{i}.jpg" for i in range(1, 9)], gal_h="Algumas das 12 páginas",
+        lessons=[("Deus fez a família!", ""), ("Somos um time!", ""), ("Jesus está na minha casa!", ""),
+                 ("Deus cuida de nós!", ""), ("Eu posso ajudar em casa!", ""), ("Sou da família de Deus!", "")],
+        extra=["6 páginas para 4 a 6 anos", "6 páginas para 7 a 9 anos"],
+        sample="kingdom-kids-serie-familia-licao-1-gratis.pdf", sample_lesson="Lição 1 da série Família, Presente de Deus",
+        related=("../familia/", "Livro de colorir Família, Presente de Deus", "R$ 12,90"),
+    ),
+    "licao-o-time-familia": dict(
+        key="lfa", kind="avulso", price="7,90", cover="vendas/lfa-cover.jpg",
+        title="O Time Família · Lição sobre a família para o ministério infantil",
+        desc="Uma lição completa e pronta para ministrar sobre o papel de cada um na família e a obediência (João 14:15), para crianças de 4 a 12 anos. PDF para imprimir.",
+        h1="Uma lição pronta sobre o <em>time família</em>",
+        lead="“Se me amardes, guardareis os meus mandamentos” (João 14:15). A lição 2 da série Família, Presente de Deus, sozinha: guia de quem ministra, atividades para três faixas etárias e devocional em família.",
+        chips=["4 a 12 anos", "1 lição", "9 páginas", "45 a 50 minutos"],
+        pain_h="Para quando você precisa de uma lição só",
+        pain="As crianças vão entender o valor do papel de cada um na família, pai, mãe, irmãos e filhos, e que obedecer é uma forma de amar. É só imprimir e ministrar.",
+        steps=[("lfa-s1.jpg", "Capa da lição", "O tema, o versículo e o que vem na lição."),
+               ("lfa-s2.jpg", "Guia de quem ministra", "Objetivo, versículos, abertura, músicas, história, convite e oração."),
+               ("lfa-s3.jpg", "Atividades por idade", "Páginas para 4 a 6, 7 a 9 e 10 a 12 anos."),
+               ("lfa-s4.jpg", "Devocional em família", "Para as famílias continuarem em casa durante a semana.")],
+        gallery=[], gal_h="",
+        lessons=None,
+        extra=["Capa da lição", "Guia de 2 páginas para quem ministra", "Atividades para 4–6, 7–9 e 10–12 anos", "Devocional em família com quadro de 7 dias", "Páginas Como usar e Termos de uso"],
+        sample=None, sample_lesson=None,
+        related=("../serie-familia/", "A série completa com as 6 lições sobre a família", "R$ 19,90"),
+    ),
 }
 
 FAQ = {
@@ -210,6 +291,9 @@ def page(slug, p):
     k, kind = p["key"], p["kind"]
     pay = PAY[k]
     url = f"{BASE}pt/{slug}/"
+    sec = ("Para famílias", f"{BASE}pt/#familias") if kind == "livro" else ("Para o ministério infantil", f"{BASE}pt/#ministerio")
+    LD = product_ld(url, p["title"], p["desc"], f"{BASE}img/vendas/{k}-hero.jpg", p["price"], pay,
+                    [("Kingdom Kids", f"{BASE}pt/"), sec, (p["title"].split(" · ")[0], url)])
     steps_src = p.get("steps") or SER_STEPS(k)
     steps = "".join(f'<figure class="pg"><img src="../../img/vendas/{img}" alt="{e(h)}" loading="lazy" width="760" height="1075" /><figcaption><b>{e(h)}</b>{e(t)}</figcaption></figure>' for img, h, t in steps_src)
     gal_list = p.get("gallery", [f"{k}-g{i}.jpg" for i in range(1, 9)])
@@ -255,6 +339,7 @@ def page(slug, p):
 <meta property="og:description" content="{e(p["desc"])}" />
 <meta property="og:image" content="{BASE}img/vendas/{k}-hero.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
+{LD}
 <link rel="icon" href="../../img/logo.jpg" type="image/jpeg" />
 <link rel="preload" href="../../fonts/luckiest-guy.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="../../assets/kids.css" />
