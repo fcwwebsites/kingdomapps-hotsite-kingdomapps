@@ -228,7 +228,8 @@ def page(slug, p):
 </div></section>
 
 <footer><div class="wrap">
-  <p><a href="../">Conheça todos os materiais da Kingdom Kids</a><br />© 2026 Kingdom Kids · <a href="https://kingdomapps.net/">Kingdom Apps</a> · <a href="https://kingdomapps.net/privacidade/" data-ka-cookies>Cookies</a></p>
+  <p><b>Garantia de 7 dias</b> pela Hotmart · Pagamento por Pix, cartão ou boleto</p>
+  <p>Siga <a href="https://www.instagram.com/feijaocosta/" target="_blank" rel="noopener">@feijaocosta</a> no Instagram · <a href="../">Conheça todos os materiais da Kingdom Kids</a><br />© 2026 Kingdom Kids · <a href="https://kingdomapps.net/">Kingdom Apps</a> · <a href="https://kingdomapps.net/privacidade/" data-ka-cookies>Cookies</a></p>
 </div></footer>
 <div class="stickybuy"><span>R$ {p["price"]}</span><a class="btn g" href="{p["pay"]}">{sticky_label}</a></div>
 <script>
