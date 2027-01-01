@@ -18,6 +18,14 @@ LINKS = {
     "vp_pn": "pai-nosso/",
     "vp_fa": "familia/",
     "vp_kit": "kit-livros-de-colorir/",
+    "vp_lpa": "pascoa/", "hm_lpa": "https://pay.hotmart.com/K109333826E",
+    "vp_spn": "serie-pai-nosso/", "hm_spn": "https://pay.hotmart.com/Y109034209M",
+    "vp_sfa": "serie-familia/", "hm_sfa": "https://pay.hotmart.com/H109036575Q",
+    "vp_spa": "serie-pascoa/", "hm_spa": "https://pay.hotmart.com/H109275642A",
+    "vp_sna": "serie-natal/", "hm_sna": "https://pay.hotmart.com/K109333887T",
+    "vp_ppa": "pascoa-paginas-de-colorir/", "hm_ppa": "https://pay.hotmart.com/N109333851S",
+    "vp_lic": "licao-ele-ressuscitou/", "hm_lic": "https://pay.hotmart.com/E109333873E",
+    "ig_pt": "https://www.instagram.com/feijaocosta/",
     "shop": "https://kingdomkidsministry.etsy.com",
     "ig": "https://www.instagram.com/kingdom.kids.ministry/",
     "pin": "https://www.pinterest.com/kingdomkidsministry/",
@@ -118,7 +126,7 @@ T = {
  "pt": dict(
   html_lang="pt-BR", locale="pt_BR",
   title="Kingdom Kids · Livros de colorir bíblicos e séries bíblicas para crianças de 4 a 12 anos",
-  desc="Livros de colorir bíblicos para as famílias e séries bíblicas completas para o ministério infantil, para crianças de 4 a 12 anos. O Pai Nosso, Família, Presente de Deus e O Verdadeiro Natal. PDF para imprimir.",
+  desc="Livros de colorir bíblicos para as famílias e séries bíblicas completas para o ministério infantil, para crianças de 4 a 12 anos. O Pai Nosso, Família, Presente de Deus, A Verdadeira Páscoa e O Verdadeiro Natal. PDF para imprimir.",
   nav=("Para famílias", "Para o ministério", "Como funciona", "Quem somos"),
   h1="A Bíblia de um jeito que as crianças <em>amam</em>",
   lead="Livros de colorir para as famílias e séries bíblicas completas para o ministério infantil. Para crianças de 4 a 12 anos, em PDF para imprimir.",
@@ -131,14 +139,18 @@ T = {
   fam=[
    ("book-pt.jpg", "O Pai Nosso", "Livro de colorir · 10 lições · 4 a 12 anos", "Uma frase da oração que Jesus ensinou em cada lição, para colorir, completar e orar.", [("Ver por dentro", "vp_pn", "w"), ("Comprar · R$ 14,90", "hm_pn_colorir", "y")]),
    ("book-familia-pt.jpg", "Família, Presente de Deus", "Livro de colorir · 6 lições · 4 a 12 anos", "Da primeira família, no Éden, à grande família de Deus em Jesus.", [("Ver por dentro", "vp_fa", "w"), ("Comprar · R$ 12,90", "hm_fa_colorir", "y")]),
+   ("book-pascoa-pt.jpg", "A Verdadeira Páscoa", "Livro de colorir · 6 lições · 4 a 12 anos", "Toda a história da Páscoa para colorir, do Éden ao túmulo vazio e à volta de Jesus.", [("Ver por dentro", "vp_lpa", "w"), ("Comprar · R$ 12,90", "hm_lpa", "y")]),
    ("book-kit-pt.jpg", "Kit com os 2 livros", "Livro de colorir · 16 lições · 4 a 12 anos", "O Pai Nosso + Família, Presente de Deus juntos, por um preço menor.", [("Ver por dentro", "vp_kit", "w"), ("Comprar · R$ 22,90", "hm_kit_colorir", "g")]),
   ],
   les_h="Para o ministério infantil",
   les_sub="Séries completas para quem ministra: guia da ministração, atividades para 3 faixas etárias (4–6, 7–9, 10–12), desenhos para colorir e devocionais para as famílias levarem para casa.",
   series=[
-   ("lords-prayer-pt.jpg", "O Pai Nosso", "10 lições · 4 a 12 anos", "Ensine as crianças a orar como Jesus ensinou, uma frase da oração de cada vez.", [("Em breve", None, "")]),
-   ("family-pt.jpg", "Família, Presente de Deus", "6 lições · 4 a 12 anos", "Da primeira família, no Éden, à grande família de Deus em Jesus.", [("Em breve", None, "")]),
-   ("christmas-pt.jpg", "O Verdadeiro Natal", "5 lições · 4 a 12 anos", "A estrela, a manjedoura, o presente, o anjo e a festa: cada símbolo do Natal aponta para Jesus.", [("Em breve", None, "")]),
+   ("lords-prayer-pt.jpg", "O Pai Nosso", "10 lições · 4 a 12 anos", "Ensine as crianças a orar como Jesus ensinou, uma frase da oração de cada vez.", [("Ver a série", "vp_spn", "w"), ("Comprar · R$ 19,90", "hm_spn", "y")]),
+   ("family-pt.jpg", "Família, Presente de Deus", "6 lições · 4 a 12 anos", "Da primeira família, no Éden, à grande família de Deus em Jesus.", [("Ver a série", "vp_sfa", "w"), ("Comprar · R$ 19,90", "hm_sfa", "y")]),
+   ("easter-pt.jpg", "A Verdadeira Páscoa", "6 lições · 4 a 12 anos", "Do Éden ao túmulo vazio e à volta de Jesus: a história inteira da Páscoa.", [("Ver a série", "vp_spa", "w"), ("Comprar · R$ 19,90", "hm_spa", "y")]),
+   ("christmas-pt.jpg", "O Verdadeiro Natal", "5 lições · 4 a 12 anos", "A estrela, a manjedoura, o presente, o anjo e a festa: cada símbolo do Natal aponta para Jesus.", [("Ver a série", "vp_sna", "w"), ("Comprar · R$ 19,90", "hm_sna", "y")]),
+   ("easter-lesson-pt.jpg", "Ele Ressuscitou! · lição avulsa", "1 lição · 4 a 12 anos", "A lição de Páscoa da série, sozinha, pronta para o domingo de Páscoa.", [("Ver por dentro", "vp_lic", "w"), ("Comprar · R$ 7,90", "hm_lic", "y")]),
+   ("easter-pages-pt.jpg", "Páscoa · páginas de colorir", "12 páginas · 4 a 9 anos", "Seis histórias da Páscoa em páginas para colorir e atividades.", [("Ver por dentro", "vp_ppa", "w"), ("Comprar · R$ 7,90", "hm_ppa", "y")]),
   ],
   shop=None,
   books=None,
@@ -253,7 +265,7 @@ def page(l):
 </div></section>
 
 <footer><div class="wrap">
-  <div class="btns">{btn("Instagram", LINKS["ig"], "r")}{btn("Pinterest", LINKS["pin"], "r")}<a class="btn w" href="../links/">{e(t["quick"])}</a></div>
+  <div class="btns">{btn("@feijaocosta" if l == "pt" else "Instagram", LINKS["ig_pt"] if l == "pt" else LINKS["ig"], "r")}{btn("Pinterest", LINKS["pin"], "r")}<a class="btn w" href="../links/">{e(t["quick"])}</a></div>
   <p>{e(t["foot"])}<br />© <span id="y">2026</span> Kingdom Kids · <a href="https://kingdomapps.net/">Kingdom Apps</a> · <a href="https://kingdomapps.net/privacidade/" data-ka-cookies>Cookies</a></p>
 </div></footer>
 {TAIL_JS}
