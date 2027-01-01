@@ -11,7 +11,22 @@ LINKS = {
     "lp_en": ETSY + "4636957310", "lp_es": ETSY + "4636976813", "lp_bi": ETSY + "4636980054",
     "xm_en": ETSY + "4638303528", "xm_es": ETSY + "4638306337", "xm_bi": ETSY + "4638308122",
     "fa_en": ETSY + "4640358161", "fa_es": ETSY + "4640358267", "fa_bi": ETSY + "4640350524",
+    "ea_en": ETSY + "4651475150", "ea_es": ETSY + "4651476636", "ea_bi": ETSY + "4651478122",
+    "eap_en": ETSY + "4651499325", "eap_es": ETSY + "4651491738",
+    "eal_en": ETSY + "4651492648", "eal_es": ETSY + "4651493390",
+    "col_lp_en": ETSY + "4651495763", "col_lp_es": ETSY + "4651496635",
+    "col_fa_en": ETSY + "4651497565", "col_fa_es": ETSY + "4651489860",
+    "col_pc_en": ETSY + "4652886392", "col_pc_es": ETSY + "4652893063",
     "book_en": AMZ + "B0HW6PQPN4", "book_es": AMZ + "B0HW66P2W2",
+    "bookfa_en": AMZ + "B0HXHGQVX1", "bookfa_es": AMZ + "B0HXVLSKHZ",
+    "lpp_en": ETSY + "4653142523", "lpp_es": ETSY + "4653137372",
+    "fu_en": ETSY + "4653144639", "fu_es": ETSY + "4653145477",
+    "fap_en": ETSY + "4653146273", "fap_es": ETSY + "4653147061",
+    "ft_en": ETSY + "4653147939", "ft_es": ETSY + "4653142560",
+    "vp_ppn": "pai-nosso-paginas-de-colorir/", "hm_ppn": "https://pay.hotmart.com/U109338943L",
+    "vp_lpn": "licao-perdoa-nos/", "hm_lpn": "https://pay.hotmart.com/D109339069I",
+    "vp_pfa": "familia-paginas-de-colorir/", "hm_pfa": "https://pay.hotmart.com/E109339084Q",
+    "vp_lfa": "licao-o-time-familia/", "hm_lfa": "https://pay.hotmart.com/T109339103X",
     "hm_pn_colorir": "https://pay.hotmart.com/D109034180M",
     "hm_fa_colorir": "https://pay.hotmart.com/D109036759E",
     "hm_kit_colorir": "https://pay.hotmart.com/S109036872Q",
@@ -60,7 +75,7 @@ T = {
  "en": dict(
   html_lang="en", locale="en_US",
   title="Kingdom Kids · Printable Bible lessons & coloring books for kids 4–12",
-  desc="Ready-to-print Bible series for kids 4–12: The Lord's Prayer, The True Christmas and Family: God's Gift. Guide, activities for 3 age groups, coloring pages and family devotionals. Plus Bible coloring books on Amazon.",
+  desc="Ready-to-print Bible series for kids 4–12: The True Easter, The Lord's Prayer, Family: God's Gift and The True Christmas. Guide, activities for 3 age groups, coloring pages and family devotionals. Plus single lessons, coloring pages and Bible coloring books.",
   nav=("Lessons", "Coloring books", "How it works", "About"),
   h1="Bible lessons kids <em>love</em>",
   lead="Ready-to-print Bible series for kids 4–12, for children's ministry, homeschool and family devotions. In English and Spanish.",
@@ -70,9 +85,16 @@ T = {
   les_h="Printable Bible series",
   les_sub="Each series is one PDF: a guide for whoever teaches, activities for 3 age groups (4–6, 7–9, 10–12), coloring pages and family devotionals.",
   series=[
+   ("easter.jpg", "The True Easter", "6 lessons · ages 4–12", "From Eden to the empty tomb and the promise that Jesus will come back: the whole Easter story.", [("Buy on Etsy", "ea_en", ""), ("Bilingual EN + ES", "ea_bi", "g")]),
+   ("easter-lesson.jpg", "He Is Risen! · single lesson", "1 lesson · ages 4–12", "The Easter Sunday lesson from the series, on its own and ready to teach.", [("Buy on Etsy", "eal_en", "")]),
+   ("easter-pages.jpg", "Easter coloring & activity pages", "12 pages · ages 4–9", "Six Easter Bible stories in coloring pages and activities.", [("Buy on Etsy", "eap_en", "")]),
    ("lords-prayer.jpg", "The Lord's Prayer", "10 lessons · ages 4–12", "Teach kids to pray the way Jesus taught, one line of the prayer at a time.", [("Buy on Etsy", "lp_en", ""), ("Bilingual EN + ES", "lp_bi", "g")]),
+   ("forgive-us.jpg", "Forgive Us · single lesson", "1 lesson · ages 4–12", "The Lord's Prayer lesson on forgiveness, on its own and ready to teach.", [("Buy on Etsy", "fu_en", "")]),
+   ("lords-prayer-pages.jpg", "Lord's Prayer coloring & activity pages", "20 pages · ages 4–9", "One line of the prayer on each page, from “Our Father” to “Amen”.", [("Buy on Etsy", "lpp_en", "")]),
    ("christmas.jpg", "The True Christmas", "5 lessons · ages 4–12", "The star, the manger, the gift, the angel and the party: every Christmas symbol points to Jesus.", [("Buy on Etsy", "xm_en", ""), ("Bilingual EN + ES", "xm_bi", "g")]),
    ("family.jpg", "Family: God's Gift", "6 lessons · ages 4–12", "From the first family in Eden to God's big family in Jesus.", [("Buy on Etsy", "fa_en", ""), ("Bilingual EN + ES", "fa_bi", "g")]),
+   ("family-team.jpg", "The Family Team · single lesson", "1 lesson · ages 4–12", "Everyone has a part on God's family team, and obeying is a way to love.", [("Buy on Etsy", "ft_en", "")]),
+   ("family-pages.jpg", "Family coloring & activity pages", "12 pages · ages 4–9", "Six Bible themes about God's plan for the family, to color and play.", [("Buy on Etsy", "fap_en", "")]),
   ],
   shop="See the whole Etsy shop →",
   books_h="Bible coloring books",
@@ -80,7 +102,15 @@ T = {
   books=[
    ("book-en.jpg", "The Lord's Prayer", "Bible coloring book for kids · English", "Buy on Amazon", "book_en"),
    ("book-es.jpg", "El Padre Nuestro", "Spanish edition", "Buy on Amazon", "book_es"),
-   ("book-pt.jpg", "O Pai Nosso", "Portuguese edition", "Coming soon", None),
+   ("book-familia-en.jpg", "Family: God's Gift", "Bible coloring book for kids · English", "Buy on Amazon", "bookfa_en"),
+   ("book-familia-es.jpg", "Familia: Regalo de Dios", "Spanish edition", "Buy on Amazon", "bookfa_es"),
+  ],
+  pdf_h="Prefer to print at home?",
+  pdf_sub="The same coloring books as an instant PDF on Etsy.",
+  pdf=[
+   ("coloring-pc.jpg", "The True Easter", "Coloring book PDF · ages 4–12", "12 coloring pages and 6 activity pages, from Eden to the empty tomb.", [("English", "col_pc_en", ""), ("Español", "col_pc_es", "r")]),
+   ("coloring-lp.jpg", "The Lord's Prayer", "Coloring book PDF · ages 4–12", "One line of the prayer Jesus taught in each lesson, to color, complete and pray.", [("English", "col_lp_en", ""), ("Español", "col_lp_es", "r")]),
+   ("coloring-fa.jpg", "Family: God's Gift", "Coloring book PDF · ages 4–12", "From the first family in Eden to God's big family in Jesus.", [("English", "col_fa_en", ""), ("Español", "col_fa_es", "r")]),
   ],
   how_h="How it works",
   steps=[("Choose", "Pick a series and your language: English, Spanish or both."), ("Download", "The PDF arrives right after purchase. Nothing ships, nothing to wait for."), ("Print and teach", "Print the pages you need and teach at church or at home.")],
@@ -93,7 +123,7 @@ T = {
  "es": dict(
   html_lang="es", locale="es_ES",
   title="Kingdom Kids · Lecciones bíblicas imprimibles y libros para colorear para niños de 4 a 12 años",
-  desc="Series bíblicas listas para imprimir para niños de 4 a 12 años: El Padre Nuestro, La Verdadera Navidad y Familia: Regalo de Dios. Guía, actividades para 3 edades, dibujos para colorear y devocionales familiares. Y libros bíblicos para colorear en Amazon.",
+  desc="Series bíblicas listas para imprimir para niños de 4 a 12 años: La Verdadera Pascua, El Padre Nuestro, Familia: Regalo de Dios y La Verdadera Navidad. Guía, actividades para 3 edades, dibujos para colorear y devocionales familiares. Y lecciones sueltas, dibujos y libros bíblicos para colorear.",
   nav=("Lecciones", "Libros para colorear", "Cómo funciona", "Quiénes somos"),
   h1="Lecciones bíblicas que los niños <em>aman</em>",
   lead="Series bíblicas listas para imprimir para niños de 4 a 12 años, para el ministerio infantil, la escuela en casa y el devocional en familia. En español e inglés.",
@@ -103,9 +133,16 @@ T = {
   les_h="Series bíblicas imprimibles",
   les_sub="Cada serie es un PDF: guía para quien enseña, actividades para 3 edades (4–6, 7–9, 10–12), dibujos para colorear y devocionales familiares.",
   series=[
+   ("easter-es.jpg", "La Verdadera Pascua", "6 lecciones · 4 a 12 años", "Del Edén a la tumba vacía y a la promesa de que Jesús volverá: toda la historia de la Pascua.", [("Comprar en Etsy", "ea_es", "r"), ("Bilingüe EN + ES", "ea_bi", "g")]),
+   ("easter-lesson-es.jpg", "¡Ha resucitado! · lección suelta", "1 lección · 4 a 12 años", "La lección del domingo de Pascua de la serie, sola y lista para enseñar.", [("Comprar en Etsy", "eal_es", "r")]),
+   ("easter-pages-es.jpg", "Pascua · dibujos y actividades", "12 páginas · 4 a 9 años", "Seis historias bíblicas de la Pascua en dibujos para colorear y actividades.", [("Comprar en Etsy", "eap_es", "r")]),
    ("lords-prayer-es.jpg", "El Padre Nuestro", "10 lecciones · 4 a 12 años", "Enseña a los niños a orar como Jesús enseñó, una frase de la oración a la vez.", [("Comprar en Etsy", "lp_es", "r"), ("Bilingüe EN + ES", "lp_bi", "g")]),
+   ("forgive-us-es.jpg", "Perdónanos · lección suelta", "1 lección · 4 a 12 años", "La lección del Padre Nuestro sobre el perdón, sola y lista para enseñar.", [("Comprar en Etsy", "fu_es", "r")]),
+   ("lords-prayer-pages-es.jpg", "Padre Nuestro · dibujos y actividades", "20 páginas · 4 a 9 años", "Una frase de la oración en cada página, del “Padre nuestro” al “Amén”.", [("Comprar en Etsy", "lpp_es", "r")]),
    ("christmas-es.jpg", "La Verdadera Navidad", "5 lecciones · 4 a 12 años", "La estrella, el pesebre, el regalo, el ángel y la fiesta: cada símbolo de la Navidad lleva a Jesús.", [("Comprar en Etsy", "xm_es", "r"), ("Bilingüe EN + ES", "xm_bi", "g")]),
    ("family-es.jpg", "Familia: Regalo de Dios", "6 lecciones · 4 a 12 años", "Desde la primera familia en el Edén hasta la gran familia de Dios en Jesús.", [("Comprar en Etsy", "fa_es", "r"), ("Bilingüe EN + ES", "fa_bi", "g")]),
+   ("family-team-es.jpg", "El equipo familia · lección suelta", "1 lección · 4 a 12 años", "Cada uno tiene su lugar en el equipo de la familia, y obedecer es una forma de amar.", [("Comprar en Etsy", "ft_es", "r")]),
+   ("family-pages-es.jpg", "Familia · dibujos y actividades", "12 páginas · 4 a 9 años", "Seis temas bíblicos sobre el plan de Dios para la familia, para colorear y jugar.", [("Comprar en Etsy", "fap_es", "r")]),
   ],
   shop="Ver toda la tienda en Etsy →",
   books_h="Libros bíblicos para colorear",
@@ -113,7 +150,15 @@ T = {
   books=[
    ("book-es.jpg", "El Padre Nuestro", "Libro bíblico para colorear · español", "Comprar en Amazon", "book_es"),
    ("book-en.jpg", "The Lord's Prayer", "Edición en inglés", "Comprar en Amazon", "book_en"),
-   ("book-pt.jpg", "O Pai Nosso", "Edición en portugués", "Muy pronto", None),
+   ("book-familia-es.jpg", "Familia: Regalo de Dios", "Libro bíblico para colorear · español", "Comprar en Amazon", "bookfa_es"),
+   ("book-familia-en.jpg", "Family: God's Gift", "Edición en inglés", "Comprar en Amazon", "bookfa_en"),
+  ],
+  pdf_h="¿Prefieres imprimir en casa?",
+  pdf_sub="Los mismos libros para colorear en PDF de descarga inmediata en Etsy.",
+  pdf=[
+   ("coloring-pc-es.jpg", "La Verdadera Pascua", "Libro para colorear en PDF · 4 a 12 años", "12 dibujos para colorear y 6 actividades, del Edén a la tumba vacía.", [("Español", "col_pc_es", "r"), ("English", "col_pc_en", "")]),
+   ("coloring-lp-es.jpg", "El Padre Nuestro", "Libro para colorear en PDF · 4 a 12 años", "Una frase de la oración que Jesús enseñó en cada lección, para colorear, completar y orar.", [("Español", "col_lp_es", "r"), ("English", "col_lp_en", "")]),
+   ("coloring-fa-es.jpg", "Familia: Regalo de Dios", "Libro para colorear en PDF · 4 a 12 años", "Desde la primera familia en el Edén hasta la gran familia de Dios en Jesús.", [("Español", "col_fa_es", "r"), ("English", "col_fa_en", "")]),
   ],
   how_h="Cómo funciona",
   steps=[("Elige", "Escoge una serie y tu idioma: español, inglés o los dos."), ("Descarga", "El PDF llega justo después de la compra. Sin envíos, sin esperas."), ("Imprime y enseña", "Imprime las páginas que necesites y enseña en la iglesia o en casa.")],
@@ -146,7 +191,11 @@ T = {
   les_sub="Séries completas para quem ministra: guia da ministração, atividades para 3 faixas etárias (4–6, 7–9, 10–12), desenhos para colorir e devocionais para as famílias levarem para casa.",
   series=[
    ("lords-prayer-pt.jpg", "O Pai Nosso", "10 lições · 4 a 12 anos", "Ensine as crianças a orar como Jesus ensinou, uma frase da oração de cada vez.", [("Ver a série", "vp_spn", "w"), ("Comprar · R$ 19,90", "hm_spn", "y")]),
+   ("lords-prayer-lesson-pt.jpg", "Perdoa-nos · lição avulsa", "1 lição · 4 a 12 anos", "A lição do Pai Nosso sobre o perdão, sozinha, pronta para ministrar.", [("Ver por dentro", "vp_lpn", "w"), ("Comprar · R$ 7,90", "hm_lpn", "y")]),
+   ("lords-prayer-pages-pt.jpg", "O Pai Nosso · páginas de colorir", "20 páginas · 4 a 9 anos", "Uma frase da oração em cada página, do “Pai nosso” ao “Amém”.", [("Ver por dentro", "vp_ppn", "w"), ("Comprar · R$ 7,90", "hm_ppn", "y")]),
    ("family-pt.jpg", "Família, Presente de Deus", "6 lições · 4 a 12 anos", "Da primeira família, no Éden, à grande família de Deus em Jesus.", [("Ver a série", "vp_sfa", "w"), ("Comprar · R$ 19,90", "hm_sfa", "y")]),
+   ("family-lesson-pt.jpg", "O Time Família · lição avulsa", "1 lição · 4 a 12 anos", "Cada um tem seu papel no time da família, e obedecer é uma forma de amar.", [("Ver por dentro", "vp_lfa", "w"), ("Comprar · R$ 7,90", "hm_lfa", "y")]),
+   ("family-pages-pt.jpg", "Família · páginas de colorir", "12 páginas · 4 a 9 anos", "Seis temas bíblicos sobre o plano de Deus para a família, para colorir e brincar.", [("Ver por dentro", "vp_pfa", "w"), ("Comprar · R$ 7,90", "hm_pfa", "y")]),
    ("easter-pt.jpg", "A Verdadeira Páscoa", "6 lições · 4 a 12 anos", "Do Éden ao túmulo vazio e à volta de Jesus: a história inteira da Páscoa.", [("Ver a série", "vp_spa", "w"), ("Comprar · R$ 19,90", "hm_spa", "y")]),
    ("christmas-pt.jpg", "O Verdadeiro Natal", "5 lições · 4 a 12 anos", "A estrela, a manjedoura, o presente, o anjo e a festa: cada símbolo do Natal aponta para Jesus.", [("Ver a série", "vp_sna", "w"), ("Comprar · R$ 19,90", "hm_sna", "y")]),
    ("easter-lesson-pt.jpg", "Ele Ressuscitou! · lição avulsa", "1 lição · 4 a 12 anos", "A lição de Páscoa da série, sozinha, pronta para o domingo de Páscoa.", [("Ver por dentro", "vp_lic", "w"), ("Comprar · R$ 7,90", "hm_lic", "y")]),
@@ -195,12 +244,16 @@ def page(l):
   <div class="grid{" two" if len(t["fam"])<3 else ""}">{render_cards(t["fam"])}</div>
 </div></section>
 '''
+    pdf_sec = ""
+    if t.get("pdf"):
+        pdf_sec = f'<h3 style="margin-top:40px;text-align:center">{e(t["pdf_h"])}</h3><p class="sub" style="text-align:center">{e(t["pdf_sub"])}</p><div class="grid">{render_cards(t["pdf"])}</div>'
     books_sec = ""
     if t["books"]:
         books_sec = f'''<section class="block alt" id="books"><div class="wrap">
   <h2>{e(t["books_h"])}</h2>
   <p class="sub">{e(t["books_sub"])}</p>
   <div class="books">{"".join(books)}</div>
+  {pdf_sec}
 </div></section>
 '''
     les_id = "ministerio" if t.get("fam") else "lessons"

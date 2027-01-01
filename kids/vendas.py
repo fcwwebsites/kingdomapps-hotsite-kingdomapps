@@ -7,6 +7,8 @@ Uso: python3 kids/vendas.py kids
 """
 import os, sys
 from html import escape as e
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from seo import product_ld
 
 BASE = "https://kingdomapps.net/kids/"
 PAY = {
@@ -121,6 +123,8 @@ def lessons_html(p):
 def page(slug, p):
     key = p["key"]
     url = f"{BASE}pt/{slug}/"
+    LD = product_ld(url, p["title"], p["desc"], f"{BASE}img/vendas/{p['mock']}", p["price"], p["pay"],
+                    [("Kingdom Kids", f"{BASE}pt/"), ("Para famílias", f"{BASE}pt/#familias"), (p["title"].split(" · ")[0], url)])
     steps = "".join(f'<figure class="pg"><img src="../../img/vendas/{img}" alt="{e(h)}" loading="lazy" width="760" height="1075" /><figcaption><b>{e(h)}</b>{e(t)}</figcaption></figure>' for img, h, t in p["steps"])
     gal = "".join(f'<img src="../../img/vendas/{g}" alt="Desenho para colorir" loading="lazy" width="420" height="594" />' for g in p["gallery"])
     chips = "".join(f'<span class="chip">{e(c)}</span>' for c in p["chips"])
@@ -157,6 +161,7 @@ def page(slug, p):
 <meta property="og:description" content="{e(p["desc"])}" />
 <meta property="og:image" content="{BASE}img/vendas/{p["mock"]}" />
 <meta name="twitter:card" content="summary_large_image" />
+{LD}
 <link rel="icon" href="../../img/logo.jpg" type="image/jpeg" />
 <link rel="preload" href="../../fonts/luckiest-guy.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="../../assets/kids.css" />
