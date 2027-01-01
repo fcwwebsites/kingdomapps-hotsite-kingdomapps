@@ -21,6 +21,14 @@ PAY = {
     "lic": "https://pay.hotmart.com/E109333873E",
 }
 
+# Página de captura (Hotmart Send) de cada amostra; gerada por amostra.py
+SAMPLE_PAGE = {
+    "kingdom-kids-serie-pai-nosso-licao-1-gratis.pdf": "serie-pai-nosso",
+    "kingdom-kids-serie-familia-licao-1-gratis.pdf": "serie-familia",
+    "kingdom-kids-serie-pascoa-licao-1-gratis.pdf": "serie-pascoa",
+    "kingdom-kids-serie-natal-licao-1-gratis.pdf": "serie-natal",
+}
+
 SER_STEPS = lambda k: [
     (f"{k}-s1.jpg", "Capa da lição", "O tema, o versículo-chave e o resumo do que vem na lição."),
     (f"{k}-s2.jpg", "Guia de quem ministra", "Objetivo, versículos por idade, abertura, músicas, história de 8 minutos, convite e oração."),
@@ -215,8 +223,8 @@ def page(slug, p):
     if p.get("sample"):
         sample = f'''<section class="block alt"><div class="wrap narrow" style="text-align:center">
   <h2>Comece com a Lição 1 grátis</h2>
-  <p class="sub">Baixe a {e(p["sample_lesson"])}, com o guia de quem ministra, as atividades e o devocional, e veja como é por dentro antes de comprar.</p>
-  <div class="btns center"><a class="btn y big" href="../../downloads/{p["sample"]}" download>Baixar a Lição 1 grátis</a></div>
+  <p class="sub">Receba a {e(p["sample_lesson"])}, com o guia de quem ministra, as atividades e o devocional, e veja como é por dentro antes de comprar.</p>
+  <div class="btns center"><a class="btn y big" href="../amostra-gratis/{SAMPLE_PAGE[p["sample"]]}/">Quero a Lição 1 grátis</a></div>
 </div></section>'''
     related = ""
     if p.get("related"):
@@ -317,7 +325,7 @@ def page(slug, p):
 <script>
 document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
 if(a.host!==location.host){{try{{gtag('event','click_store',{{store:'br_checkout',link_url:a.href,page_lang:'pt',page:'vendas-{slug}'}});}}catch(err){{}}}}
-else if(a.hasAttribute('download')){{try{{gtag('event','generate_lead',{{sample:'{slug}'}});}}catch(err){{}}}}}},true);
+else if(a.pathname.indexOf('/amostra-gratis/')>-1){{try{{gtag('event','sample_click',{{sample:'{slug}'}});}}catch(err){{}}}}}},true);
 </script>
 </body>
 </html>

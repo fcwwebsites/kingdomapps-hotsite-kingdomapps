@@ -17,6 +17,30 @@ P = {
    lead="Baixe grátis a Lição 1 do livro bíblico de colorir Família, Presente de Deus: “A primeira família”. PDF em A4 para imprimir em casa, para crianças de 4 a 12 anos.",
    steps=[("fa-licao.jpg","A história bíblica","Adão e Eva no Éden, um versículo e a grande ideia da lição."),("fa-cena.jpg","Pinte a cena","Uma cena da história para colorir, com a turma escondida."),("fa-pinte.jpg","Pinte o desenho","Um segundo desenho com a frase da lição."),("fa-ore.jpg","Ore e brinque","Atividades e uma oração pela família.")],
    full="O livro completo tem 6 histórias bíblicas sobre a família, do Éden à grande família de Deus."),
+ "serie-pai-nosso": dict(kind="serie", t="O Pai Nosso", cover="vendas/spn-cover.jpg", lesson="Lição 1: Deus é o meu Pai", pdf="kingdom-kids-serie-pai-nosso-licao-1-gratis.pdf", pages="12 páginas", book="../../serie-pai-nosso/",
+   form="6kur7KB", pay="https://pay.hotmart.com/Y109034209M", price="19,90",
+   h1="Ensine as crianças a <em>orar</em> como Jesus ensinou",
+   lead="Baixe grátis a Lição 1 da série O Pai Nosso, “Deus é o meu Pai”: guia de quem ministra, atividades para 4 a 12 anos e devocional em família. PDF para imprimir.",
+   steps=[('spn-s1.jpg', 'Capa da lição', 'O tema, o versículo-chave e o resumo da lição.'), ('spn-s2.jpg', 'Guia de quem ministra', 'Objetivo, abertura, história, convite e oração.'), ('spn-s3.jpg', 'Atividades por idade', 'Páginas para 4 a 6, 7 a 9 e 10 a 12 anos.'), ('spn-s4.jpg', 'Devocional em família', 'Para a família continuar em casa durante a semana.')],
+   full="A série completa tem 10 lições, uma para cada frase da oração que Jesus ensinou."),
+ "serie-familia": dict(kind="serie", t="Família, Presente de Deus", cover="vendas/sfa-cover.jpg", lesson="Lição 1: A primeira família", pdf="kingdom-kids-serie-familia-licao-1-gratis.pdf", pages="12 páginas", book="../../serie-familia/",
+   form="O7u1eJe", pay="https://pay.hotmart.com/H109036575Q", price="19,90",
+   h1="Mostre às crianças que a família é <em>ideia de Deus</em>",
+   lead="Baixe grátis a Lição 1 da série Família, Presente de Deus, “A primeira família”: guia de quem ministra, atividades para 4 a 12 anos e devocional em família. PDF para imprimir.",
+   steps=[('sfa-s1.jpg', 'Capa da lição', 'O tema, o versículo-chave e o resumo da lição.'), ('sfa-s2.jpg', 'Guia de quem ministra', 'Objetivo, abertura, história, convite e oração.'), ('sfa-s3.jpg', 'Atividades por idade', 'Páginas para 4 a 6, 7 a 9 e 10 a 12 anos.'), ('sfa-s4.jpg', 'Devocional em família', 'Para a família continuar em casa durante a semana.')],
+   full="A série completa tem 6 lições bíblicas sobre a família, do Éden à grande família de Deus."),
+ "serie-pascoa": dict(kind="serie", t="A Verdadeira Páscoa", cover="vendas/spa-cover.jpg", lesson="Lição 1: Por que existe a Páscoa?", pdf="kingdom-kids-serie-pascoa-licao-1-gratis.pdf", pages="12 páginas", book="../../serie-pascoa/",
+   form="QXuYAl2", pay="https://pay.hotmart.com/H109275642A", price="19,90",
+   h1="A Páscoa de verdade, do <em>Éden</em> ao túmulo vazio",
+   lead="Baixe grátis a Lição 1 da série A Verdadeira Páscoa, “Por que existe a Páscoa?”: guia de quem ministra, atividades para 4 a 12 anos e devocional em família. PDF para imprimir.",
+   steps=[('spa-s1.jpg', 'Capa da lição', 'O tema, o versículo-chave e o resumo da lição.'), ('spa-s2.jpg', 'Guia de quem ministra', 'Objetivo, abertura, história, convite e oração.'), ('spa-s3.jpg', 'Atividades por idade', 'Páginas para 4 a 6, 7 a 9 e 10 a 12 anos.'), ('spa-s4.jpg', 'Devocional em família', 'Para a família continuar em casa durante a semana.')],
+   full="A série completa tem 6 lições, da promessa de Deus ao túmulo vazio e à volta de Jesus."),
+ "serie-natal": dict(kind="serie", t="O Verdadeiro Natal", cover="vendas/sna-cover.jpg", lesson="Lição 1: A estrela", pdf="kingdom-kids-serie-natal-licao-1-gratis.pdf", pages="12 páginas", book="../../serie-natal/",
+   form="bMuld3j", pay="https://pay.hotmart.com/K109333887T", price="19,90",
+   h1="Cada símbolo do Natal aponta para <em>Jesus</em>",
+   lead="Baixe grátis a Lição 1 da série O Verdadeiro Natal, “A estrela”: guia de quem ministra, atividades para 4 a 12 anos e devocional em família. PDF para imprimir.",
+   steps=[('sna-s1.jpg', 'Capa da lição', 'O tema, o versículo-chave e o resumo da lição.'), ('sna-s2.jpg', 'Guia de quem ministra', 'Objetivo, abertura, história, convite e oração.'), ('sna-s3.jpg', 'Atividades por idade', 'Páginas para 4 a 6, 7 a 9 e 10 a 12 anos.'), ('sna-s4.jpg', 'Devocional em família', 'Para a família continuar em casa durante a semana.')],
+   full="A série completa tem 5 lições: a estrela, a manjedoura, o presente, o anjo e a festa."),
 }
 
 def form(fid):
@@ -42,6 +66,13 @@ def form(fid):
 </form>'''
 
 def buy_block(p, rel):
+    if p.get("kind") == "serie":
+        return f'''<section class="block alt"><div class="wrap narrow" style="text-align:center">
+  <h2>Quer a série completa?</h2>
+  <p class="sub">{p["full"]}</p>
+  <div class="btns center"><a class="btn g big" href="{p["pay"]}">Quero a série · R$ {p["price"]}</a></div>
+  <p style="margin-top:14px"><a href="{rel}{p["book"][6:]}">Ver a série por dentro</a></p>
+</div></section>'''
     return f'''<section class="block alt"><div class="wrap narrow" style="text-align:center">
   <h2>Quer o livro completo?</h2>
   <p class="sub">{p["full"]} Ou leve os dois livros juntos no kit, que sai mais em conta.</p>
@@ -81,11 +112,11 @@ def capture(slug, p):
     <p class="lead">{p["lead"]}</p>
     <div class="formbox">{form(p["form"])}</div>
   </div>
-  <div class="cover"><img src="../../../img/{p["cover"]}" alt="Capa do livro {p["t"]}" width="600" height="600" /></div>
+  <div class="cover"><img src="../../../img/{p["cover"]}" alt="Capa de {p["t"]}" width="600" height="600" /></div>
 </div></section>
 <section class="block"><div class="wrap">
   <h2>O que vem na amostra</h2>
-  <p class="sub">A {p["lesson"]} completa, com as páginas reais do livro.</p>
+  <p class="sub">A {p["lesson"]} completa, com as páginas reais do material.</p>
   <div class="pages n{len(p["steps"])}">{steps}</div>
 </div></section>
 {buy_block(p, "../../")}
@@ -123,7 +154,7 @@ def page(slug, p):
     </ul>
     <p class="sub" style="margin-top:18px">Pode imprimir quantas vezes quiser e compartilhar com outras famílias.</p>
   </div>
-  <div class="cover"><img src="../../../img/{p["cover"]}" alt="Capa do livro {p["t"]}" width="600" height="600" /></div>
+  <div class="cover"><img src="../../../img/{p["cover"]}" alt="Capa de {p["t"]}" width="600" height="600" /></div>
 </div></section>
 {buy_block(p, "../../")}
 <footer><div class="wrap"><p>© 2026 Kingdom Kids · <a href="https://kingdomapps.net/">Kingdom Apps</a> · <a href="https://kingdomapps.net/privacidade/" data-ka-cookies>Cookies</a></p></div></footer>
